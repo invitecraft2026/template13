@@ -1,9 +1,19 @@
-import frameImg from "@/assets/dress-code-frame.png";
 import dressImg from "@/assets/dress-code.png";
 import { wedding } from "@/config/wedding";
 
 import { SectionHeading } from "./Ornament";
 import { Reveal } from "./Reveal";
+
+/**
+ * CROP OF THE ILLUSTRATION
+ * The image has lots of white space above and below the outfits.
+ * ASPECT = width / height of the visible window. Higher number = shorter window
+ * (more cropped). If the outfits get cut off, lower it. If there is still empty
+ * space, raise it.
+ * FOCUS_Y = which part of the image stays visible (50% = middle).
+ */
+const ASPECT = "10 / 8.5";
+const FOCUS_Y = "50%";
 
 export function DressCode() {
   return (
@@ -14,76 +24,56 @@ export function DressCode() {
         </Reveal>
 
         <Reveal delay={0.1}>
-          {/* Frame: top half = dress, bottom half = text.
-              Text sizes use cqw (1cqw = 1% of this box's width),
-              so the text scales together with the frame.
-              -mb-3 pulls the section edge closer to the frame, and
-              mt-1 keeps the frame close to the heading. */}
           <div
-            className="relative mx-auto -mb-3 mt-1 w-full max-w-[20rem] sm:max-w-[22rem]"
+            className="mx-auto mt-3 flex w-full max-w-[20rem] flex-col items-center sm:max-w-[22rem]"
             style={{ containerType: "inline-size" }}
           >
-            {/* Frame (sets the size of the whole block) */}
-            <img
-              src={frameImg}
-              alt=""
-              aria-hidden="true"
-              loading="lazy"
-              draggable={false}
-              className="block h-auto w-full select-none mix-blend-multiply drop-shadow-[0_10px_18px_color-mix(in_oklab,var(--deep-text)_14%,transparent)]"
-            />
-
-            {/* Top half: dress illustration.
-                Change top-[31%] to move the dress up or down,
-                and w-[84%] to make it bigger or smaller. */}
-            <img
-              src={dressImg}
-              alt="Dress code illustration: a blush and peach gown with a cream and gold sherwani"
-              loading="lazy"
-              draggable={false}
-              className="absolute left-1/2 top-[31%] h-auto w-[84%] -translate-x-1/2 -translate-y-1/2 select-none mix-blend-multiply"
-            />
-
-            {/* Bottom half: text inside the frame */}
+            {/* Cropped window: hides the empty space above and below the outfits */}
             <div
-              className="absolute flex flex-col items-center justify-start text-center"
+              className="w-full overflow-hidden"
+              style={{ aspectRatio: ASPECT }}
+            >
+              <img
+                src={dressImg}
+                alt="Dress code illustration: a gown with a cream and gold sherwani"
+                loading="lazy"
+                draggable={false}
+                className="block h-full w-full select-none object-cover mix-blend-multiply"
+                style={{ objectPosition: `50% ${FOCUS_Y}` }}
+              />
+            </div>
+
+            {/* Small gold divider */}
+            <div
+              className="flex items-center justify-center"
+              style={{ gap: "2cqw", marginTop: "2cqw" }}
+            >
+              <span
+                className="bg-gold/60"
+                style={{ width: "8cqw", height: "1px" }}
+              />
+              <span
+                className="rotate-45 bg-gold"
+                style={{ width: "1.6cqw", height: "1.6cqw" }}
+              />
+              <span
+                className="bg-gold/60"
+                style={{ width: "8cqw", height: "1px" }}
+              />
+            </div>
+
+            {/* Description */}
+            <p
+              className="text-balance font-serif italic text-deep/90"
               style={{
-                left: "14%",
-                right: "14%",
-                top: "55%",
-                bottom: "10%",
+                fontSize: "max(12px, 4.3cqw)",
+                lineHeight: 1.6,
+                marginTop: "3cqw",
+                maxWidth: "92%",
               }}
             >
-              {/* Small gold divider */}
-              <div
-                className="flex items-center justify-center"
-                style={{ gap: "2cqw" }}
-              >
-                <span
-                  className="bg-gold/60"
-                  style={{ width: "8cqw", height: "1px" }}
-                />
-                <span
-                  className="rotate-45 bg-gold"
-                  style={{ width: "1.6cqw", height: "1.6cqw" }}
-                />
-                <span
-                  className="bg-gold/60"
-                  style={{ width: "8cqw", height: "1px" }}
-                />
-              </div>
-
-              <p
-                className="font-serif italic text-deep/90"
-                style={{
-                  fontSize: "max(10px, 4.3cqw)",
-                  lineHeight: 1.6,
-                  marginTop: "3.5cqw",
-                }}
-              >
-                {wedding.dressCode.description}
-              </p>
-            </div>
+              {wedding.dressCode.description}
+            </p>
           </div>
         </Reveal>
       </div>

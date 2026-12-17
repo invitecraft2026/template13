@@ -1,8 +1,8 @@
 /**
  * CENTRAL WEDDING CONFIGURATION
  * Every editable detail of the invitation lives here.
- * Sample wedding details for Anjana & Rohan (a fictional couple,
- * traditional Malayali wedding on the Alappuzha backwaters, Kerala).
+ * Sample wedding details for Ishita & Aarav (a fictional couple,
+ * a royal lakeside wedding in Udaipur, Rajasthan).
  * Replace the values below with the real wedding details.
  */
 
@@ -17,32 +17,32 @@ export type WeddingEvent = {
 
 export const wedding = {
   bride: {
-    firstName: "Anjana",
-    fullName: "Anjana Menon",
-    parents: "Daughter of Mr. Gopinath Menon & Mrs. Sreedevi Menon",
+    firstName: "Ishita",
+    fullName: "Ishita Sharma",
+    parents: "Daughter of Mr. Vikram Sharma & Mrs. Anita Sharma",
   },
 
   groom: {
-    firstName: "Rohan",
-    fullName: "Rohan Pillai",
-    parents: "Son of Mr. Raghavan Pillai & Mrs. Lekha Pillai",
+    firstName: "Aarav",
+    fullName: "Aarav Mehta",
+    parents: "Son of Mr. Rajesh Mehta & Mrs. Neha Mehta",
   },
 
-  initials: "A & R",
+  initials: "I & A",
 
   /** Human readable date + time */
-  date: "Sunday, 17 January 2027",
+  date: "Saturday, 20 February 2027",
 
-  dayName: "Sunday",
-  dayNumber: "17",
-  monthName: "January",
+  dayName: "Saturday",
+  dayNumber: "20",
+  monthName: "February",
   year: "2027",
 
-  time: "10:30 AM onwards",
+  time: "11:00 AM onwards",
 
   /** Used by countdown + calendar */
-  dateISO: "2027-01-17T10:30:00",
-  endISO: "2027-01-17T21:30:00",
+  dateISO: "2027-02-20T11:00:00",
+  endISO: "2027-02-20T23:30:00",
 
   welcomeLine: "With the blessings of our families",
 
@@ -51,99 +51,99 @@ export const wedding = {
   welcomeJoin: "between",
 
   venue: {
-    name: "Kayal Tharavad Resort",
-    address: "Punnamada Backwaters, Alappuzha, Kerala 688013",
-    mapsQuery: "Punnamada Backwaters, Alappuzha, Kerala",
+    name: "Rang Mahal Palace",
+    address: "Lake Pichola Road, Udaipur, Rajasthan 313001",
+    mapsQuery: "Lake Pichola, Udaipur, Rajasthan",
   },
 
   events: [
     {
       id: "welcome",
       title: "Mehendi & Haldi",
-      date: "Saturday, 16 January 2027",
-      time: "5:00 PM",
-      venue: "Kayal Tharavad Resort, Lakeside Lawn",
+      date: "Friday, 19 February 2027",
+      time: "4:00 PM",
+      venue: "Rang Mahal Palace, Garden Courtyard",
       icon: "lantern",
     },
 
     {
       id: "ceremony",
-      title: "Wedding Muhurtham",
-      date: "Sunday, 17 January 2027",
-      time: "10:30 AM",
-      venue: "Kayal Tharavad Resort, Nalukettu Mandapam",
+      title: "Sangeet Night",
+      date: "Friday, 19 February 2027",
+      time: "7:30 PM",
+      venue: "Rang Mahal Palace, Lakeview Terrace",
       icon: "crescent",
     },
 
     {
       id: "reception",
-      title: "Wedding Sadya",
-      date: "Sunday, 17 January 2027",
-      time: "12:30 PM",
-      venue: "Kayal Tharavad Resort, Banana-Leaf Hall",
-      icon: "dinner",
+      title: "Wedding Ceremony",
+      date: "Saturday, 20 February 2027",
+      time: "11:00 AM",
+      venue: "Rang Mahal Palace, Royal Mandap",
+      icon: "rings",
     },
 
     {
       id: "brunch",
       title: "Evening Reception",
-      date: "Sunday, 17 January 2027",
-      time: "6:30 PM",
-      venue: "Kayal Tharavad Resort, Sunset Deck",
-      icon: "rings",
+      date: "Saturday, 20 February 2027",
+      time: "7:30 PM",
+      venue: "Rang Mahal Palace, Grand Ballroom",
+      icon: "dinner",
     },
   ] satisfies WeddingEvent[],
 
   dressCode: {
     description:
-      "Join us in traditional Kerala attire. Kasavu sarees and set-mundus in cream and gold, with touches of hibiscus red, backwater teal, and banana-leaf green, are warmly encouraged. Men are welcome in a mundu with a shirt or kurta.",
+      "Join us in elegant Indian festive attire. Sarees, lehengas, anarkalis, sherwanis and kurtas in ivory, emerald, rose gold and soft lavender are warmly encouraged. Please keep bright reds and whites for the bride and groom.",
 
     colors: [
       {
-        name: "Kasavu Cream",
-        hex: "#F5EBD8",
+        name: "Ivory",
+        hex: "#F6EFE3",
       },
       {
-        name: "Temple Gold",
-        hex: "#C9A24B",
+        name: "Emerald",
+        hex: "#1F6B57",
       },
       {
-        name: "Hibiscus Red",
-        hex: "#C8283A",
+        name: "Rose Gold",
+        hex: "#C98F78",
       },
       {
-        name: "Backwater Teal",
-        hex: "#1F8A82",
+        name: "Wisteria Lavender",
+        hex: "#B9A3D9",
       },
       {
-        name: "Banana Leaf",
-        hex: "#5E8C45",
+        name: "Blush Pink",
+        hex: "#F2C9CF",
       },
       {
-        name: "Sunset Coral",
-        hex: "#F0866A",
+        name: "Sapphire Blue",
+        hex: "#3B6FD4",
       },
       {
-        name: "Jasmine White",
-        hex: "#FBF8F1",
+        name: "Champagne",
+        hex: "#EBD9B8",
       },
     ],
   },
 
   invitationMessage:
-    "With the grace of the Almighty and the blessings of our elders, we joyfully invite you to celebrate the wedding of Anjana and Rohan amid the calm beauty of the Kerala backwaters. Join us as two families come together in love, laughter, and tradition. Your presence and good wishes will make our celebration truly complete.",
+    "With the grace of the Almighty and the blessings of our elders, we joyfully invite you to celebrate the wedding of Ishita and Aarav beside the shimmering lakes of Udaipur. Join us as two families come together in love, laughter, and tradition. Your presence and good wishes will make our celebration truly complete.",
 
-  quote: "“Where there is love, there is home.”",
+  quote: "“Two hearts, one beautiful beginning.”",
 
   guestInformation: [
     {
       title: "Arrival",
-      body: "Please arrive 20–30 minutes before the muhurtham so you can settle in and be present for the rituals from the beginning.",
+      body: "Please arrive 20–30 minutes before the ceremony so you can settle in and be present for the rituals from the beginning.",
     },
 
     {
       title: "Dress Code",
-      body: "Traditional Kerala attire in cream, gold, and festive tones is encouraged. Mornings by the backwaters are warm, so light cotton and silk are comfortable choices.",
+      body: "Elegant Indian festive attire in ivory, emerald, rose gold and soft pastels is encouraged. Evenings by the lake can be cool, so a light shawl or jacket is a good idea.",
     },
 
     {
@@ -153,12 +153,12 @@ export const wedding = {
 
     {
       title: "Parking",
-      body: "Parking is available at the resort. Our team will guide you on arrival. Houseboat and boat transfers can be arranged on request.",
+      body: "Valet parking is available at the palace entrance. Our team will guide you on arrival. Airport and railway station transfers can be arranged on request.",
     },
 
     {
       title: "Photography",
-      body: "Please feel free to capture the joyful moments. During the muhurtham, we kindly request that guests avoid flash photography and keep the aisle clear for the rituals.",
+      body: "Please feel free to capture the joyful moments. During the wedding ceremony, we kindly request that guests avoid flash photography and keep the aisle clear for the rituals.",
     },
 
     {
@@ -171,7 +171,7 @@ export const wedding = {
   musicSrc: "",
 
   footer: {
-    signOff: "With Love, Anjana & Rohan",
+    signOff: "With Love, Ishita & Aarav",
     thanks:
       "Thank you for being part of our story. We look forward to celebrating this beautiful new beginning with you and receiving your blessings.",
   },

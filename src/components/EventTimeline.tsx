@@ -7,8 +7,21 @@ import timelineBg from "@/assets/event_timeline-bg.png";
 import { SectionHeading } from "./Ornament";
 import { Reveal } from "./Reveal";
 
+/**
+ * TEXT COLORS (light, so they stay readable on the dark green background)
+ * Change them here if you want a different tone.
+ */
+const COLORS = {
+  time: "#fff3d6", // time (soft cream)
+  title: "#f6d98f", // event name (gold)
+  venue: "rgba(255, 246, 236, 0.9)", // venue line
+  line: "#f6d98f", // center line and diamonds
+};
+
+const TEXT_SHADOW = "0 1px 3px rgba(0,0,0,0.7), 0 2px 10px rgba(0,0,0,0.45)";
+
 /* ------------------------------------------------------------------ */
-/*  Decorations (all use the theme colors from styles.css)             */
+/*  Decorations                                                        */
 /* ------------------------------------------------------------------ */
 
 /** A six-arm snowflake (used for the end marker and the falling snow) */
@@ -37,7 +50,7 @@ function Flake({ className }: { className?: string }) {
   );
 }
 
-/** Slowly falling snow (skipped for people who prefer reduced motion) */
+/** Slowly falling flakes (skipped for people who prefer reduced motion) */
 const PETALS = [
   { left: "6%", size: 14, duration: 19, delay: 0, sway: 18 },
   { left: "20%", size: 10, duration: 24, delay: 6, sway: -14 },
@@ -87,7 +100,8 @@ function Pin() {
   return (
     <svg
       viewBox="0 0 24 24"
-      className="mr-1 inline-block h-3 w-3 -translate-y-px text-gold"
+      className="mr-1 inline-block h-3 w-3 -translate-y-px"
+      style={{ color: COLORS.title }}
       fill="currentColor"
       aria-hidden="true"
     >
@@ -96,11 +110,23 @@ function Pin() {
   );
 }
 
-/** Small gold diamond that sits on the line */
+/** Small gold diamond that sits on the center line */
 function Diamond() {
   return (
-    <span className="absolute left-0 top-1.5 grid h-4 w-4 -translate-x-1/2 place-items-center rounded-full bg-background">
-      <span className="h-2 w-2 rotate-45 bg-gold shadow-[0_0_10px_color-mix(in_oklab,var(--gold-soft)_70%,transparent)]" />
+    <span
+      className="grid h-5 w-5 place-items-center rounded-full"
+      style={{
+        background: "#0f3b33", // dark emerald, hides the line behind the diamond
+        boxShadow: `0 0 0 1px ${COLORS.line}66`,
+      }}
+    >
+      <span
+        className="h-2 w-2 rotate-45"
+        style={{
+          background: COLORS.line,
+          boxShadow: `0 0 10px ${COLORS.line}b3`,
+        }}
+      />
     </span>
   );
 }
@@ -110,7 +136,7 @@ function Diamond() {
 /* ------------------------------------------------------------------ */
 export function EventTimeline() {
   return (
-    <section className="relative overflow-hidden bg-blossom px-6 py-20">
+    <section className="relative overflow-hidden bg-blossom px-4 py-20">
       {/* Background image stretched to fit the whole section exactly */}
       <img
         src={timelineBg}
@@ -130,40 +156,69 @@ export function EventTimeline() {
           />
         </Reveal>
 
-        {/* One thin gold line on the left, all events on its right */}
-        <div className="relative mt-14 ml-6 sm:ml-8">
-          <span className="absolute bottom-0 left-0 top-0 w-px bg-gradient-to-b from-transparent via-gold to-transparent" />
+        {/* Center line: events alternate on the right and the left */}
+        <div className="relative mt-14">
+          <span
+            className="absolute bottom-0 left-1/2 top-0 w-px -translate-x-1/2"
+            style={{
+              background: `linear-gradient(to bottom, transparent, ${COLORS.line}, transparent)`,
+            }}
+          />
 
           <div className="flex flex-col gap-12">
-            {wedding.events.map((event, i) => (
-              <Reveal key={event.id} delay={i * 0.08}>
-                <div className="relative pl-8 sm:pl-10">
-                  <Diamond />
+            {wedding.events.map((event, i) => {
+              const onRight = i % 2 === 0; // 1st event right, 2nd left, ...
 
-                  <div className="min-w-0">
-                    <p className="font-script text-xl leading-none text-deep sm:text-2xl">
-                      {event.time}
-                    </p>
+              const content = (
+                <div
+                  className={`min-w-0 ${onRight ? "text-left" : "text-right"}`}
+                >
+                  <p
+                    className="font-script text-xl leading-none sm:text-2xl"
+                    style={{ color: COLORS.time, textShadow: TEXT_SHADOW }}
+                  >
+                    {event.time}
+                  </p>
 
-                    <h3 className="mt-2.5 text-[0.78rem] font-bold uppercase leading-snug tracking-[0.18em] text-gold sm:text-sm">
-                      {event.title}
-                    </h3>
+                  <h3
+                    className="mt-2 text-[0.68rem] font-bold uppercase leading-snug tracking-[0.14em] sm:text-sm"
+                    style={{ color: COLORS.title, textShadow: TEXT_SHADOW }}
+                  >
+                    {event.title}
+                  </h3>
 
-                    <p className="mt-1.5 text-[0.8rem] font-medium leading-snug text-deep/70 sm:text-sm">
-                      <Pin />
-                      {event.venue}
-                    </p>
-                  </div>
+                  <p
+                    className="mt-1.5 text-[0.72rem] font-medium leading-snug sm:text-sm"
+                    style={{ color: COLORS.venue, textShadow: TEXT_SHADOW }}
+                  >
+                    <Pin />
+                    {event.venue}
+                  </p>
                 </div>
-              </Reveal>
-            ))}
+              );
+
+              return (
+                <Reveal key={event.id} delay={i * 0.08}>
+                  <div className="grid grid-cols-[1fr_auto_1fr] items-start gap-x-3">
+                    {/* Left column */}
+                    <div>{!onRight && content}</div>
+
+                    {/* Center diamond (on the line) */}
+                    <div className="pt-0.5">
+                      <Diamond />
+                    </div>
+
+                    {/* Right column */}
+                    <div>{onRight && content}</div>
+                  </div>
+                </Reveal>
+              );
+            })}
           </div>
 
           {/* End of the timeline */}
-          <div className="relative mt-10">
-            <span className="absolute left-0 top-0 -translate-x-1/2">
-              <Flake className="h-7 w-7 drop-shadow-[0_2px_8px_color-mix(in_oklab,var(--gold-soft)_55%,transparent)]" />
-            </span>
+          <div className="relative mt-10 flex justify-center">
+            <Flake className="h-7 w-7 drop-shadow-[0_2px_8px_color-mix(in_oklab,var(--gold-soft)_55%,transparent)]" />
           </div>
         </div>
       </div>
